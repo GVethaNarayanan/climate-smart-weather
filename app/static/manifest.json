@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "name": "Climate Smart Weather",
   "short_name": "ClimateApp",
@@ -13,3 +14,20 @@
     }
   ]
 }
+=======
+{
+  "name": "Climate Smart Weather",
+  "short_name": "ClimateApp",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2196f3",
+  "theme_color": "#2196f3",
+  "icons": [
+    {
+      "src": "/static/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
+>>>>>>> 5b07de993a2c583b080661d37a3dd8fe9a0b1796
