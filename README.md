@@ -26,11 +26,25 @@ This project aims to bridge that gap by providing **smart, actionable climate in
 
 ## 🌟 Features
 
-* 🌦️ Real-time weather data analysis
-* 📊 Climate-based insights
-* ⚠️ Smart alerts for risky conditions
-* 🌡️ Temperature, humidity, and condition tracking
-* 🖥️ Simple and interactive interface
+* 🌦️ Real-time weather data analysis  
+* 📊 Climate-based insights  
+* ⚠️ Smart alerts for risky conditions  
+* 🌡️ Temperature, humidity, and condition tracking  
+* 💡 Smart Weather Advice (Hot / Cold / Pleasant)  
+* 🌾 Agricultural insights (soil & crop analysis)  
+* 🖥️ Clean and interactive interface  
+
+---
+
+## 💡 Smart Advice Feature
+
+The system provides intelligent suggestions based on temperature:
+
+- ⚠️ Too hot → Stay hydrated  
+- 🥶 Cold → Wear warm clothes  
+- 🌤️ Pleasant → Comfortable weather  
+
+This makes the application more interactive and user-friendly by giving actionable insights instead of just raw data.
 
 ---
 
