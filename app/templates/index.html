@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,6 +69,17 @@
       color: #555;
     }
 
+    /* 🔥 NEW ADVICE STYLE */
+    .advice {
+      margin-top: 12px;
+      padding: 10px;
+      background: #fff3e0;
+      border-radius: 10px;
+      font-weight: bold;
+      color: #e65100;
+      text-align: center;
+    }
+
     .row {
       display: flex;
       justify-content: space-between;
@@ -114,8 +124,14 @@
 {% if weather %}
 <div class="card">
   <div class="temp">{{ weather.temp }}°C</div>
+
   <div class="condition">
     {{ weather.condition }} • Feels like {{ weather.feels }}°C
+  </div>
+
+  <!-- 🔥 NEW ADVICE SECTION -->
+  <div class="advice">
+    {{ weather.advice }}
   </div>
 
   <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
@@ -150,171 +166,3 @@
 
 </body>
 </html>
-=======
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>Climate Smart Weather</title>
-
-    <!-- Mobile responsive -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-
-    <!-- App theme -->
-    <meta name="theme-color" content="#2196f3">
-
-    <style>
-        body {
-            margin: 0;
-            font-family: "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(#2196f3, #64b5f6);
-            color: white;
-        }
-
-        /* APP HEADER */
-        .header {
-            padding: 20px;
-            text-align: center;
-            font-size: 22px;
-            font-weight: 600;
-        }
-
-        /* SEARCH BAR */
-        .search-box {
-            background: white;
-            margin: 15px;
-            border-radius: 16px;
-            padding: 15px;
-            color: black;
-        }
-
-        input {
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            border: none;
-            font-size: 16px;
-            outline: none;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 12px;
-            padding: 14px;
-            border-radius: 20px;
-            border: none;
-            background: #2196f3;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        /* WEATHER CARD */
-        .card {
-            background: white;
-            margin: 15px;
-            border-radius: 20px;
-            padding: 20px;
-            color: #333;
-        }
-
-        .temp {
-            font-size: 54px;
-            font-weight: bold;
-        }
-
-        .condition {
-            font-size: 18px;
-            color: #555;
-        }
-
-        .row {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 15px;
-            text-align: center;
-        }
-
-        .row div {
-            flex: 1;
-            font-size: 14px;
-        }
-
-        /* AGRICULTURE */
-        .agri-title {
-            color: #2e7d32;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .alert {
-            color: #d32f2f;
-            font-weight: bold;
-        }
-    </style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-<div class="header">
-    🌤️ Climate Smart Weather
-</div>
-
-<!-- LOCATION INPUT -->
-<div class="search-box">
-    <form method="POST">
-        <input type="text" name="city" placeholder="Enter city (e.g. Chennai)" required>
-        <button type="submit">Get Weather</button>
-    </form>
-</div>
-
-{% if error %}
-<div class="card alert">
-    ⚠️ {{ error }}
-</div>
-{% endif %}
-
-<!-- WEATHER SECTION -->
-{% if weather %}
-<div class="card">
-    <div class="temp">{{ weather.temp }}°C</div>
-    <div class="condition">
-        {{ weather.condition }} • Feels like {{ weather.feels }}°C
-    </div>
-
-    <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
-
-    <div class="row">
-        <div>💧<br>{{ weather.humidity }}%</div>
-        <div>🌬️<br>{{ weather.wind }} km/h</div>
-        <div>🌫️<br>{{ weather.pressure }} hPa</div>
-    </div>
-</div>
-{% endif %}
-
-<!-- AGRICULTURE INSIGHTS -->
-{% if agri %}
-<div class="card">
-    <div class="agri-title">🌾 Crop & Soil Insights</div>
-
-    <p><b>Crop Growth:</b> {{ agri.growth }}</p>
-    <p><b>Soil Moisture:</b> {{ agri.moisture }}%</p>
-    <p><b>Soil Quality:</b> {{ agri.soil }}</p>
-    <p><b>Irrigation Advice:</b> {{ agri.irrigation }}</p>
-
-    {% if agri.alerts %}
-        <p class="alert">⚠️ Alerts</p>
-        <ul>
-            {% for a in agri.alerts %}
-                <li>{{ a }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-</div>
-{% endif %}
-
-</body>
-</html>
->>>>>>> 5b07de993a2c583b080661d37a3dd8fe9a0b1796
