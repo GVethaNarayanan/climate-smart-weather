@@ -21,6 +21,7 @@ This project aims to bridge that gap by providing **smart, actionable climate in
 3. 🧠 Applies logic / machine learning for analysis
 4. 📊 Evaluates climate conditions
 5. 📢 Displays user-friendly results and insights
+6. 💡 Generates smart advice based on temperature  
 
 ---
 
@@ -33,6 +34,18 @@ This project aims to bridge that gap by providing **smart, actionable climate in
 * 💡 Smart Weather Advice (Hot / Cold / Pleasant)  
 * 🌾 Agricultural insights (soil & crop analysis)  
 * 🖥️ Clean and interactive interface  
+
+---
+
+## 🎯 Why This Project?
+
+This project demonstrates:
+
+- Real-world API integration  
+- Data processing & analysis  
+- UI + Backend integration (Flask)  
+- Problem-solving for climate awareness  
+- Feature engineering with smart insights
 
 ---
 
@@ -72,12 +85,16 @@ python main.py
 ## 📁 Project Structure
 
 ```
-climate-smart-weather/
-│── data/              # Weather data storage
-│── models/            # ML models (if used)
-│── utils/             # Helper functions
-│── main.py            # Main application
-│── requirements.txt   # Dependencies
+Climate_Smart_AI/
+│── app/
+│ ├── static/ # CSS & assets
+│ ├── templates/ # HTML files
+│ ├── app.py # Main Flask app
+│── data/ # Dataset
+│── model/ # Trained model
+│── train_model.py # Model training
+│── requirements.txt # Dependencies
+│── README.md
 ```
 
 ---
