@@ -11,8 +11,21 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(#2196f3, #64b5f6);
       color: white;
+      transition: 0.3s ease;
+    }
+
+    /* 🌈 Dynamic Background */
+    body.hot {
+      background: linear-gradient(#ff7043, #ffab91);
+    }
+
+    body.cold {
+      background: linear-gradient(#42a5f5, #90caf9);
+    }
+
+    body.normal {
+      background: linear-gradient(#66bb6a, #a5d6a7);
     }
 
     .header {
@@ -59,17 +72,25 @@
       color: #333;
     }
 
+    .location {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
     .temp {
       font-size: 54px;
       font-weight: bold;
+      text-align: center;
     }
 
     .condition {
       font-size: 18px;
       color: #555;
+      text-align: center;
     }
 
-    /* 🔥 NEW ADVICE STYLE */
+    /* 🔥 Advice Styling */
     .advice {
       margin-top: 12px;
       padding: 10px;
@@ -106,14 +127,19 @@
   </style>
 </head>
 
-<body>
+<body class="{% if weather %}
+  {% if weather.temp > 35 %}hot
+  {% elif weather.temp < 15 %}cold
+  {% else %}normal
+  {% endif %}
+{% endif %}">
 
 <div class="header">🌤️ Climate Smart Weather</div>
 
 <div class="search-box">
   <form method="POST">
     <input type="text" name="city" placeholder="Enter city (e.g. Chennai)" required>
-    <button type="submit">Get Weather</button>
+    <button type="submit" onclick="this.innerText='Loading...'">Get Weather</button>
   </form>
 </div>
 
@@ -123,24 +149,28 @@
 
 {% if weather %}
 <div class="card">
+
+  <div class="location">{{ weather.location }}</div>
+
   <div class="temp">{{ weather.temp }}°C</div>
 
   <div class="condition">
     {{ weather.condition }} • Feels like {{ weather.feels }}°C
   </div>
-   <p><strong>Advice:</strong> {{ weather.advice }}</p> 
 
+  <!-- 🔥 Smart Advice -->
   <div class="advice">
     {{ weather.advice }}
   </div>
 
-  <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+  <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" style="display:block; margin:auto;">
 
   <div class="row">
     <div>💧<br>{{ weather.humidity }}%</div>
     <div>🌬️<br>{{ weather.wind }} km/h</div>
     <div>🌧️<br>{{ weather.rain }} mm</div>
   </div>
+
 </div>
 {% endif %}
 
