@@ -111,12 +111,12 @@ def home():
         weather = get_weather(city)
 
         if weather is None:
-            error = "Unable to fetch weather. Check city name or API key."
+            error = "❌ City not found or API error. Please try again."
         else:
             agri = agri_analysis(weather)
 
     return render_template(
-        "index.html",
+        "dashboard.html",
         weather=weather,
         agri=agri,
         error=error
@@ -127,4 +127,4 @@ def home():
 # =========================
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port) 
