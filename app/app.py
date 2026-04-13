@@ -29,30 +29,27 @@ def get_weather(city):
     if data.get("cod") != 200:
         return None
 
-    temp = round(data["main"]["temp"], 1)
+   temp = data["main"]["temp"]
 
-    # =========================
-    # SMART WEATHER ADVICE 🔥
-    # =========================
-    if temp > 35:
-        advice = "⚠️ Too hot! Stay hydrated"
-    elif temp < 15:
-        advice = "🥶 Cold! Wear warm clothes"
-    else:
-        advice = "🌤️ Weather is pleasant"
+if temp > 35:
+    advice = "⚠️ Too hot! Stay hydrated"
+elif temp < 15:
+    advice = "🥶 Cold! Wear warm clothes"
+else:
+    advice = "🌤️ Weather is pleasant"
 
-    return {
-        "location": data["name"],
-        "temp": temp,
-        "feels": round(data["main"]["feels_like"], 1),
-        "humidity": data["main"]["humidity"],
-        "pressure": data["main"]["pressure"],
-        "wind": round(data["wind"]["speed"] * 3.6, 1),
-        "rain": round(data.get("rain", {}).get("1h", 0), 1),
-        "condition": data["weather"][0]["description"].title(),
-        "icon": data["weather"][0]["icon"],
-        "advice": advice   # 👈 added here
-    }
+return {
+    "location": data["name"],
+    "temp": round(temp, 1),
+    "feels": round(data["main"]["feels_like"], 1),
+    "humidity": data["main"]["humidity"],
+    "pressure": data["main"]["pressure"],
+    "wind": round(data["wind"]["speed"] * 3.6, 1),
+    "rain": round(data.get("rain", {}).get("1h", 0), 1),
+    "condition": data["weather"][0]["description"].title(),
+    "icon": data["weather"][0]["icon"],
+    "advice": advice
+}
 
 # =========================
 # AGRICULTURE INTELLIGENCE 

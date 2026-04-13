@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 200px;
+      background: #1e293b;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+    }
+
+    .sidebar a {
+      display: block;
+      margin: 10px 0;
+      color: white;
+      text-decoration: none;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .alert {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>🌦️ Dashboard</h2>
+  <a href="/">Search</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  {% if error %}
+    <p class="alert">{{ error }}</p>
+  {% endif %}
+
+  {% if weather %}
+  <h2>Weather</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>{{ weather.location }}</h3>
+      <h1>{{ weather.temp }}°C</h1>
+      <p>{{ weather.condition }}</p>
+      <p>{{ weather.advice }}</p>
+    </div>
+
+    <div class="card">Humidity: {{ weather.humidity }}%</div>
+    <div class="card">Wind: {{ weather.wind }} km/h</div>
+    <div class="card">Rain: {{ weather.rain }} mm</div>
+    <div class="card">Feels: {{ weather.feels }}°C</div>
+
+  </div>
+  {% endif %}
+
+  {% if agri %}
+  <h2>Agriculture</h2>
+
+  <div class="grid">
+    <div class="card">Moisture: {{ agri.moisture }}%</div>
+    <div class="card">Soil: {{ agri.soil }}</div>
+    <div class="card">Growth: {{ agri.growth }}</div>
+    <div class="card">Irrigation: {{ agri.irrigation }}</div>
+  </div>
+
+  {% if agri.alerts %}
+    <div class="card alert">
+      <h3>Alerts</h3>
+      <ul>
+        {% for a in agri.alerts %}
+          <li>{{ a }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  {% endif %}
+
+</div>
+
+</body>
+</html>
